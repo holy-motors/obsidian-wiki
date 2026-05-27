@@ -42,6 +42,10 @@ This skill supports three modes. Ask the user or infer from context:
 ### Append Mode (default)
 Only ingest sources that are **new or modified** since last ingest. Check the manifest using both timestamp **and content hash**:
 
+**Symlink traversal:** When scanning `_raw/` or any sources directory, always use `find -L` to follow symlinks. Subdirectories may be symlinks to external locations and will appear empty without `-L`.
+
+**File discovery:** Scan for all supported source types — PDFs, HTML files, Markdown, and text. Do not limit to PDFs only.
+
 - If a source path is not in `.manifest.json` → it's new, ingest it
 - If a source path is in `.manifest.json`:
   - Compute the file's SHA-256 hash: `sha256sum -- "<file>"` (or `shasum -a 256 -- "<file>"` on macOS). Always double-quote the path and use `--` to prevent filenames with special characters or leading dashes from being interpreted by the shell.
@@ -74,6 +78,7 @@ Read the document(s) the user wants to ingest. In append mode, skip files the ma
 - Markdown (`.md`) — read directly
 - Text (`.txt`) — read directly
 - PDF (`.pdf`) — use the Read tool with page ranges
+- **HTML** (`.html`, `.htm`) — strip tags to extract readable text, then treat as text. Before extracting knowledge, check whether an existing wiki page already covers the same source (search the manifest and `index.md`). If the HTML is a duplicate of a PDF already ingested — common when a source manager saves both an abstract page and a PDF for the same paper — record it in the manifest with `pages_created: []` and skip knowledge extraction.
 - Web clippings — markdown files from Obsidian Web Clipper
 - **Images** (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`) — *requires a vision-capable model*. Use the Read tool, which renders the image into your context. Treat screenshots, whiteboard photos, diagrams, and slide captures as first-class sources. If your model doesn't support vision, skip image sources and tell the user which files were skipped so they can re-run with a vision-capable model.
 
@@ -218,7 +223,7 @@ For each page in your plan:
 
   ## Updated Fields
   updated: <new ISO timestamp>
-  sources: [<new source added>]
+  source: "[[<source-filename>]]"
   ```
 - `index.md` and `log.md` are always updated immediately (low-risk tracking files). `hot.md` notes that staged writes are pending.
 - When writing staged pages, use the path `_staging/<category>/` — create the directory if it doesn't exist.
@@ -229,13 +234,13 @@ For each page in your plan:
 - Use the page template from the llm-wiki skill (frontmatter + sections)
 - Place in the correct category directory
 - Add `[[wikilinks]]` to at least 2-3 existing pages
-- Include the source in the `sources` frontmatter field
+- Include the source in the `source` frontmatter field as a filename-only wikilink: `[[<source-filename>]]` (e.g. `[[Cheng et al. - 2024 - PLUTO.pdf]]`, not the full path). If the page draws from multiple sources, use a YAML list of wikilinks.
 
 **If updating an existing page:**
 - Read the current page first
 - Merge new information — don't just append
 - Update the `updated` timestamp in frontmatter
-- Add the new source to the `sources` list
+- Add the new source to the `source` field — if `source` is a scalar, convert it to a YAML list and append the new wikilink
 - Resolve any contradictions between old and new information (note them if unresolvable)
 
 **Populate `relationships:` when context is clear** — if Step 2 identified typed relationships between this page and another, add a `relationships:` block to the frontmatter (defined in `llm-wiki/SKILL.md`, Typed Relationships section). Only add entries where the source text makes the direction and type unambiguous. When in doubt, use `related_to` or omit the block. Example:
@@ -372,7 +377,7 @@ When ingesting a directory, process sources one at a time but maintain a running
 ## Quality Checklist
 
 After ingesting, verify:
-- [ ] Every new page has frontmatter with title, category, tags, sources
+- [ ] Every new page has frontmatter with title, category, tags, source
 - [ ] Every new page has at least 2 wikilinks to existing pages
 - [ ] No orphaned pages (pages with zero incoming links)
 - [ ] `index.md` reflects all changes
