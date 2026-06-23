@@ -117,14 +117,14 @@ For each significant entity encountered (tools, libraries, companies, key author
 
 Standard entity frontmatter. Link back to concepts that use the entity and sources where it appears.
 
-### 4. synthesis/Research: [Topic].md — Master synthesis
+### 4. synthesis/Research - [Topic].md — Master synthesis
 
 The primary output: a structured synthesis of everything found.
 
 ```yaml
 ---
 title: >-
-  Research: <Topic>
+  Research - <Topic>
 category: synthesis
 tags: [<3-5 domain tags>, research]
 sources: [<list of source URLs or page paths>]
@@ -141,7 +141,7 @@ lifecycle: draft
 lifecycle_changed: <ISO date today>
 ---
 
-# Research: <Topic>
+# Research - <Topic>
 
 ## Overview
 <2-4 sentence executive summary of what the research found>
@@ -198,7 +198,7 @@ Check `index.md` for existing pages on the same topics — merge into existing p
 ## Quality Checklist
 
 - [ ] 3 rounds completed (or halted at sufficient depth)
-- [ ] Synthesis page exists at `synthesis/Research: [Topic].md`
+- [ ] Synthesis page exists at `synthesis/Research - [Topic].md`
 - [ ] Source pages written for major references
 - [ ] Concept and entity pages written for significant items
 - [ ] Contradictions flagged in synthesis page
