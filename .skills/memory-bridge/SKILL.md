@@ -11,12 +11,12 @@ description: >
 
 # Memory Bridge — Cross-Tool Knowledge Browser
 
-You are helping the user browse and compare their Obsidian wiki knowledge filtered by which AI tool originally produced it. The wiki tracks source provenance in `.manifest.json` and page `sources:` frontmatter — this skill surfaces that metadata as a navigable view.
+You are helping the user browse and compare their Obsidian wiki knowledge filtered by which AI tool originally produced it. The wiki tracks source provenance in `manifest.json` and page `sources:` frontmatter — this skill surfaces that metadata as a navigable view.
 
 ## Before You Start
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH`.
-2. Read `$OBSIDIAN_VAULT_PATH/.manifest.json` — this is the source-of-truth for what tool produced what.
+2. Read `$OBSIDIAN_VAULT_PATH/manifest.json` — this is the source-of-truth for what tool produced what.
 3. Read `$OBSIDIAN_VAULT_PATH/index.md` for page titles and one-line descriptions.
 
 ## Commands
@@ -35,7 +35,7 @@ Recognized tool names: `claude`, `codex`, `hermes`, `openclaw`, `copilot`, `pi`,
 
 ## Step 1: Build the Source Map
 
-Read `.manifest.json`. For each source entry, extract:
+Read `manifest.json`. For each source entry, extract:
 - `source_type` — maps to tool name:
   - `claude_conversation`, `claude_memory`, `claude_audit_log`, `claude_desktop_session` → `claude`
   - `codex_rollout`, `codex_index`, `codex_history` → `codex`
@@ -140,7 +140,7 @@ impl-validator check:
   goal: "Browse/diff wiki knowledge by source tool and surface cross-tool blind spots"
   artifacts: [the output you just generated]
   checks:
-    - Did you correctly parse source_type from .manifest.json?
+    - Did you correctly parse source_type from manifest.json?
     - Are page counts plausible (not 0 unless vault is empty)?
     - Is the diff symmetric (a−b and b−a are disjoint)?
     - Did you avoid reading full page bodies when not needed?
@@ -160,4 +160,4 @@ Append to `$OBSIDIAN_VAULT_PATH/log.md`:
 - Always show page counts so the user can calibrate how much knowledge is in each tool's silo.
 - Use `[[wikilinks]]` for page references (or standard Markdown links if `OBSIDIAN_LINK_FORMAT=markdown` is set).
 - In diff mode, call out the most *surprising* asymmetry explicitly — that's the insight the user came for.
-- If `.manifest.json` is empty or missing, say so clearly and suggest running `/wiki-history-ingest` first.
+- If `manifest.json` is empty or missing, say so clearly and suggest running `/wiki-history-ingest` first.

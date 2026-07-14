@@ -72,7 +72,7 @@ Anything text-based:
 
 ## Tracking & Delta
 
-The framework tracks everything it ingests via `.manifest.json` in the vault root. This enables:
+The framework tracks everything it ingests via `manifest.json` in the vault root. This enables:
 
 - **Status view** — "What's been ingested? What's new? What's changed?"
 - **Delta ingestion** — Only process new/modified sources, skip what's already in the wiki
@@ -116,7 +116,7 @@ $OBSIDIAN_VAULT_PATH/
 ├── _archives/          # Wiki snapshots for rebuild/restore
 ├── index.md            # Auto-maintained catalog
 ├── log.md              # Chronological operation log
-└── .manifest.json      # Ingest tracking ledger
+└── manifest.json      # Ingest tracking ledger
 ```
 
 Knowledge that's project-specific goes under `projects/<name>/`. Knowledge that's general goes in the global category directories. Both are cross-referenced with `[[wikilinks]]`.
@@ -156,10 +156,10 @@ Knowledge that's project-specific goes under `projects/<name>/`. Knowledge that'
 No scripts, no dependencies. The skills are markdown files that tell an AI agent *how* to operate on your Obsidian vault:
 
 1. Agent reads `.env` for vault path
-2. Agent reads `.manifest.json` to know what's already been done
+2. Agent reads `manifest.json` to know what's already been done
 3. Agent reads the relevant skill for instructions
 4. Agent uses its built-in tools (read, write, search) to do the work
-5. Agent updates `.manifest.json` to track what it did
+5. Agent updates `manifest.json` to track what it did
 6. Output is standard Obsidian-compatible markdown with frontmatter and `[[wikilinks]]`
 
 **The wiki is the artifact. The agent is the maintainer. Obsidian is the viewer.**

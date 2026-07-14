@@ -1,5 +1,7 @@
 .env
 .DS_Store
+.stfolder/
+**/.stfolder/
 *.pyc
 __pycache__/
 

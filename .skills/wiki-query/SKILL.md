@@ -21,7 +21,7 @@ You are answering questions against a compiled Obsidian wiki, not raw source doc
 
 Never, even when a change seems obviously helpful:
 - create or edit pages under `concepts/`, `entities/`, `skills/`, `references/`, `synthesis/`, `journal/`, or `projects/`
-- modify `index.md`, `hot.md`, `_insights.md`, or `.manifest.json`
+- modify `index.md`, `hot.md`, `_insights.md`, or `manifest.json`
 
 If the user's message contains a new finding, an action request ("save this", "ban X", "record that"), or anything implying a change, **do not perform it.** Answer the question, PROPOSE the change, and route the user to the right skill:
 - quick note / gotcha → `wiki-capture --quick`
@@ -212,7 +212,7 @@ Pages with no lifecycle field (legacy pages predating the schema) are treated th
 
 **Surface the project source path (project-scoped queries).** When the cited pages are project-scoped — their path is under `projects/<name>/...`, or their frontmatter carries a `source_path` field — resolve where the actual code lives so a proposed fix can name real files and a follow-up turn can edit them:
 
-1. Read `$OBSIDIAN_VAULT_PATH/.manifest.json` and look up `.projects.<name>.source_cwd` — this is the authoritative path.
+1. Read `$OBSIDIAN_VAULT_PATH/manifest.json` and look up `.projects.<name>.source_cwd` — this is the authoritative path.
 2. Fallback: if the project isn't in the manifest, use the page's `source_path` frontmatter.
 
 Include a **`Source code:`** line in the answer with that absolute path. When the query implies a code fix is wanted, name the specific files to edit using that path (e.g. `<source_cwd>/public/lib/anticheat.js`) and **offer to implement it as an explicit, separate next step** — but never edit during the query itself (see the READ-ONLY guard above).

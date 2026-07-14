@@ -140,7 +140,7 @@ Chronological append-only record tracking every operation. Each entry is parseab
 - [2024-03-17T10:05:00Z] REBUILD archived_to="_archives/..." previous_pages=87
 ```
 
-### `.manifest.json`
+### `manifest.json`
 Tracks every source file that has been ingested — path, timestamps, what wiki pages it produced. This is the backbone of the delta system. See the `wiki-status` skill for the full schema.
 
 The manifest enables:

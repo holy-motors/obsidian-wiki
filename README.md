@@ -208,7 +208,7 @@ Every time you feed the brain, it runs through four stages:
 
 **4. Schema** — The wiki schema isn't fixed upfront. It emerges from your sources and evolves as you add more. The agent maintains coherence: categories stay consistent, wikilinks point to real pages, the index reflects what's actually there. When you add a new domain (a new project, a new field of study), the schema expands to accommodate it without breaking what exists.
 
-A `.manifest.json` tracks every source that's been ingested — path, timestamps, which wiki pages it produced. On the next ingest, the agent computes the delta and only processes what's new or changed.
+A `manifest.json` tracks every source that's been ingested — path, timestamps, which wiki pages it produced. On the next ingest, the agent computes the delta and only processes what's new or changed.
 
 
 ## Visualization
@@ -521,7 +521,7 @@ claude
 
 `/wiki-query` goes the other direction. You're mid-task and you want to know what the brain already holds on a topic. Maybe you solved the same problem 2 months ago in a different project and the answer is already there. The agent searches the vault, reads the relevant pages, and gives you a synthesized answer with citations.
 
-Both skills follow the same Karpathy pattern as everything else. If a concept page already exists in the vault, it merges into it. Everything gets cross-linked with `[[wikilinks]]`, tracked in `.manifest.json`, and logged.
+Both skills follow the same Karpathy pattern as everything else. If a concept page already exists in the vault, it merges into it. Everything gets cross-linked with `[[wikilinks]]`, tracked in `manifest.json`, and logged.
 
 ## Contributing
 

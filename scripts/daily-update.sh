@@ -51,7 +51,7 @@ mkdir -p "$STATE_DIR"
 # Write vault path so wiki-notify.sh can find this state dir
 echo "$OBSIDIAN_VAULT_PATH" > "$STATE_DIR/.vault_path"
 
-MANIFEST="$OBSIDIAN_VAULT_PATH/.manifest.json"
+MANIFEST="$OBSIDIAN_VAULT_PATH/manifest.json"
 
 # Count sources modified after last ingest
 stale_count=0

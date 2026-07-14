@@ -14,7 +14,7 @@ You are distilling knowledge from the current project into the user's Obsidian w
 ## Before You Start
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH`, `OBSIDIAN_WIKI_REPO`, `OBSIDIAN_LINK_FORMAT` (`wikilink` default or `markdown`), and optional QMD settings such as `QMD_WIKI_COLLECTION`. Works from any project directory.
-3. Read `$OBSIDIAN_VAULT_PATH/.manifest.json` to check if this project has been synced before.
+3. Read `$OBSIDIAN_VAULT_PATH/manifest.json` to check if this project has been synced before.
 4. Read `$OBSIDIAN_VAULT_PATH/index.md` to know what the wiki already contains.
 
 When writing internal links in Steps 4–5, apply the link format from `llm-wiki/SKILL.md` (Link Format section) using the `OBSIDIAN_LINK_FORMAT` value.
@@ -33,7 +33,7 @@ Derive a clean project name from the directory name.
 
 ## Step 2: Compute the Delta
 
-Check `.manifest.json` for this project:
+Check `manifest.json` for this project:
 
 - **First time?** Full scan. Everything is new.
 - **Synced before?** Look at `last_commit_synced`. Only consider what changed since then. Use `git log <last_commit>..HEAD --oneline` to see what's new.
@@ -154,7 +154,7 @@ After creating/updating pages:
 
 ## Step 6: Update Tracking
 
-### Update `.manifest.json`
+### Update `manifest.json`
 
 Add or update this project's entry:
 
@@ -192,7 +192,7 @@ Write conceptually: "Synced obsidian-wiki — added wiki-capture and wiki-resear
 
 **GUARD: If `$QMD_WIKI_COLLECTION` is empty or unset, skip this step.** The markdown vault is the source of truth; QMD is only a search index.
 
-Run this step only after pages, `.manifest.json`, `index.md`, `log.md`, and `hot.md` have been written. If Step 2 found no meaningful changes and the sync stopped early, do not refresh QMD.
+Run this step only after pages, `manifest.json`, `index.md`, `log.md`, and `hot.md` have been written. If Step 2 found no meaningful changes and the sync stopped early, do not refresh QMD.
 
 This refresh currently requires the local QMD CLI. Use `$QMD_CLI` if set; otherwise use `qmd`. If the CLI is unavailable or returns an error, do not roll back the wiki update; report that the wiki was updated but QMD refresh was skipped or failed.
 

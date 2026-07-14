@@ -22,7 +22,7 @@ You are ingesting source documents into an Obsidian wiki. Your job is not to sum
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH`, `OBSIDIAN_SOURCES_DIR`, `OBSIDIAN_LINK_FORMAT` (default: `wikilink`), and `WIKI_STAGED_WRITES`. Only read the specific variables you need — do not log, echo, or reference any other values from these files.
 2. **Check `WIKI_STAGED_WRITES`** — if set to `true`, all new and updated category pages go to `_staging/<category>/` instead of their final location. Tell the user at the start of the ingest: "Staged writes mode is enabled — pages will land in `_staging/` for your review. Run `/wiki-stage-commit` when ready to promote."
-3. Read `.manifest.json` at the vault root to check what's already been ingested
+3. Read `manifest.json` at the vault root to check what's already been ingested
 4. Read `index.md` to understand current wiki content
 5. Read `log.md` to understand recent activity
 
@@ -51,12 +51,12 @@ Only ingest sources that are **new or modified** since last ingest. Check the ma
 
 **File discovery:** Scan for all supported source types — PDFs, HTML files, Markdown, and text. Do not limit to PDFs only.
 
-- If a source path is not in `.manifest.json` → it's new, ingest it
-- If a source path is in `.manifest.json`:
+- If a source path is not in `manifest.json` → it's new, ingest it
+- If a source path is in `manifest.json`:
   - Compute the file's SHA-256 hash: `sha256sum -- "<file>"` (or `shasum -a 256 -- "<file>"` on macOS). Always double-quote the path and use `--` to prevent filenames with special characters or leading dashes from being interpreted by the shell.
   - If the hash matches `content_hash` in the manifest → **skip it**, even if the modification time differs (file was touched but content is identical — git checkout, copy, NFS timestamp drift)
   - If the hash differs → it's genuinely modified, re-ingest it
-- If a source path is in `.manifest.json` and has no `content_hash` (older entry) → fall back to mtime comparison as before
+- If a source path is in `manifest.json` and has no `content_hash` (older entry) → fall back to mtime comparison as before
 
 This is the right choice most of the time. It's fast and avoids redundant work even when timestamps are unreliable.
 
@@ -354,7 +354,7 @@ After writing pages, check that wikilinks work in both directions. If page A lin
 
 ### Step 7: Update Manifest and Special Files
 
-**`.manifest.json`** — For each source file ingested, add or update its entry:
+**`manifest.json`** — For each source file ingested, add or update its entry:
 ```json
 {
   "ingested_at": "TIMESTAMP",

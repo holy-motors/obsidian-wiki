@@ -15,7 +15,7 @@ You are performing a destructive operation on the wiki. Always archive first, al
 ## Before You Start
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH` and optional QMD settings such as `QMD_WIKI_COLLECTION`
-2. Read `.manifest.json` to understand current state
+2. Read `manifest.json` to understand current state
 3. **Confirm the user's intent.** This skill supports three modes:
    - **Archive only** — snapshot current wiki, no rebuild
    - **Archive + Rebuild** — snapshot, then reprocess all sources from scratch
@@ -39,7 +39,7 @@ $OBSIDIAN_VAULT_PATH/
 │   │   ├── projects/
 │   │   ├── index.md
 │   │   ├── log.md
-│   │   └── .manifest.json
+│   │   └── manifest.json
 │   └── 2026-03-15T08-00-00Z/
 │       └── ...
 ├── concepts/          ← live wiki
@@ -57,7 +57,7 @@ $OBSIDIAN_VAULT_PATH/
   "total_sources": 42,
   "total_projects": 6,
   "vault_path": "/Users/name/Knowledge",
-  "manifest_snapshot": ".manifest.json"
+  "manifest_snapshot": "manifest.json"
 }
 ```
 
@@ -68,7 +68,7 @@ When the user wants to snapshot the current state without rebuilding.
 ### Steps:
 
 1. Create archive directory: `_archives/YYYY-MM-DDTHH-MM-SSZ/`
-2. Copy all category directories, `index.md`, `log.md`, `.manifest.json`, and `projects/` into the archive
+2. Copy all category directories, `index.md`, `log.md`, `manifest.json`, and `projects/` into the archive
 3. Write `archive-meta.json` with reason `"snapshot"`
 4. Append to `log.md`:
    ```
@@ -92,7 +92,7 @@ Remove all content from the category directories (`concepts/`, `entities/`, `ski
 - `.obsidian/` (Obsidian config)
 - `.env` (if present in vault)
 
-Reset `index.md` to the empty template. Reset `log.md` with just the rebuild entry. Delete `.manifest.json` (it'll be recreated during ingest).
+Reset `index.md` to the empty template. Reset `log.md` with just the rebuild entry. Delete `manifest.json` (it'll be recreated during ingest).
 
 ### Step 3: Rebuild
 
@@ -145,7 +145,7 @@ Before restoring, archive the current state (reason: `"pre-restore"`) so nothing
 
 1. Clear the live wiki (same as Mode 2, Step 2)
 2. Copy all content from the chosen archive back into the live wiki directories
-3. Restore `index.md`, `log.md`, and `.manifest.json` from the archive
+3. Restore `index.md`, `log.md`, and `manifest.json` from the archive
 4. Append to `log.md`:
    ```
    - [TIMESTAMP] RESTORE from="_archives/2026-03-15T08-00-00Z" pages_restored=65

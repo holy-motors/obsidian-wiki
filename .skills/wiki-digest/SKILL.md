@@ -179,7 +179,7 @@ Most active category: **[category/]** ([N pages added or updated])
   ---
   ```
 - Update `index.md` with the new entry under Journal
-- Do **not** add to `.manifest.json` (digests aren't source ingestions)
+- Do **not** add to `manifest.json` (digests aren't source ingestions)
 
 Either way, append to `log.md`:
 ```

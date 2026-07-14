@@ -17,14 +17,14 @@ This skill can be invoked directly or via the `wiki-history-ingest` router (`/wi
 ## Before You Start
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH` and `CODEX_HISTORY_PATH` (defaults to `~/.codex`)
-2. Read `.manifest.json` at the vault root to check what has already been ingested
+2. Read `manifest.json` at the vault root to check what has already been ingested
 3. Read `index.md` at the vault root to understand what the wiki already contains
 
 ## Ingest Modes
 
 ### Append Mode (default)
 
-Check `.manifest.json` for each source file. Only process:
+Check `manifest.json` for each source file. Only process:
 
 - Files not in the manifest (new session rollouts, new index files)
 - Files whose modification time is newer than `ingested_at` in the manifest
@@ -61,7 +61,7 @@ Avoid ingesting SQLite internals unless the user explicitly asks.
 
 ## Step 1: Survey and Compute Delta
 
-Scan `CODEX_HISTORY_PATH` and compare against `.manifest.json`:
+Scan `CODEX_HISTORY_PATH` and compare against `manifest.json`:
 
 - `~/.codex/session_index.jsonl`
 - `~/.codex/sessions/**/rollout-*.jsonl`
@@ -165,7 +165,7 @@ For each impacted project, create/update `projects/<name>/<name>.md` (project na
 
 ## Step 6: Update Manifest, Log, and Index
 
-### Update `.manifest.json`
+### Update `manifest.json`
 
 For each processed source file:
 

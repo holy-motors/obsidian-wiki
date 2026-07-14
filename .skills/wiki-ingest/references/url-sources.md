@@ -51,7 +51,7 @@ Use `WebFetch` to retrieve the content at the provided URL (or skip if `defuddle
 ## Step U2: Check for Duplicate
 
 Before creating a new page, check whether this URL was already ingested:
-- Grep `.manifest.json` for the URL string in any `source_url` field
+- Grep `manifest.json` for the URL string in any `source_url` field
 - If in project mode: grep `$OBSIDIAN_VAULT_PATH/projects/<project-name>/` for the URL string
 - If in misc mode: grep `$OBSIDIAN_VAULT_PATH/misc/` for the URL string
 
@@ -241,7 +241,7 @@ If a `## References` section already exists, append to it. Update the `updated` 
 
 ## Step U7: Update Manifest and Special Files
 
-**`.manifest.json`** — add or update the entry:
+**`manifest.json`** — add or update the entry:
 
 ```json
 {
@@ -286,6 +286,6 @@ Misc mode:
 - [ ] Provenance markers applied; `provenance:` frontmatter block present
 - [ ] In project mode: project overview updated with link to new reference
 - [ ] In misc mode: `affinity` and `promotion_status` fields present
-- [ ] `.manifest.json`, `index.md`, and `log.md` updated
+- [ ] `manifest.json`, `index.md`, and `log.md` updated
 - [ ] Stub pages reported to user if fetch failed
 - [ ] QMD refresh per the main SKILL.md (skip if `QMD_WIKI_COLLECTION` unset)

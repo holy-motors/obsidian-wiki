@@ -173,7 +173,7 @@ Check `index.md` for existing pages on the same topics — merge into existing p
 
 ## Update Tracking Files
 
-**`.manifest.json`** — Add a `research` entry:
+**`manifest.json`** — Add a `research` entry:
 ```json
 {
   "type": "research",
@@ -203,7 +203,7 @@ Check `index.md` for existing pages on the same topics — merge into existing p
 - [ ] Concept and entity pages written for significant items
 - [ ] Contradictions flagged in synthesis page
 - [ ] All pages cross-linked
-- [ ] `index.md`, `log.md`, `hot.md`, `.manifest.json` updated
+- [ ] `index.md`, `log.md`, `hot.md`, `manifest.json` updated
 
 ## QMD Refresh After Vault Writes
 

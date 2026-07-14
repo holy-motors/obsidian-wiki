@@ -17,14 +17,14 @@ This skill can be invoked directly or via the `wiki-history-ingest` router (`/wi
 ## Before You Start
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH` and `PI_HISTORY_PATH` (defaults to `~/.pi/agent/sessions`)
-2. Read `.manifest.json` at the vault root to check what has already been ingested
+2. Read `manifest.json` at the vault root to check what has already been ingested
 3. Read `index.md` at the vault root to understand what the wiki already contains
 
 ## Ingest Modes
 
 ### Append Mode (default)
 
-Check `.manifest.json` for each source file. Only process:
+Check `manifest.json` for each source file. Only process:
 
 - Files not in the manifest (new sessions)
 - Files whose modification time is newer than `ingested_at` in the manifest
@@ -88,7 +88,7 @@ Skip `model_change`, `thinking_level_change`, `custom` (extension state), and `l
 
 ## Step 1: Survey and Compute Delta
 
-Scan `PI_HISTORY_PATH` and compare against `.manifest.json`:
+Scan `PI_HISTORY_PATH` and compare against `manifest.json`:
 
 ```bash
 # List all session files
@@ -103,7 +103,7 @@ Build an inventory. For each session file, record:
 - `cwd` — decoded from parent directory name (`--<path>--` → `/path`)
 - `session_name` — from the latest `session_info` entry (if any)
 - `modified_at` — file mtime
-- `already_ingested` — presence in `.manifest.json`
+- `already_ingested` — presence in `manifest.json`
 
 Classify each file:
 - **New** — not in manifest
@@ -199,7 +199,7 @@ For each impacted project, create/update `projects/<name>/<name>.md`.
 
 ## Step 5: Update Manifest, Log, and Index
 
-### Update `.manifest.json`
+### Update `manifest.json`
 
 For each processed source file:
 

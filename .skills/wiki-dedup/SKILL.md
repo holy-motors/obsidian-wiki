@@ -214,7 +214,7 @@ Grep the entire vault for any link pointing at the secondary slug:
 
 **`index.md`** — Remove the secondary page's entry. Update the canonical page's entry with the merged summary.
 
-**`.manifest.json`** — For the secondary page's source entries: add `"merged_into": "<canonical node_id>"` to each. For the canonical page: merge in the secondary's `pages_created` and `pages_updated` lists.
+**`manifest.json`** — For the secondary page's source entries: add `"merged_into": "<canonical node_id>"` to each. For the canonical page: merge in the secondary's `pages_created` and `pages_updated` lists.
 
 **`hot.md`** — Update Recent Activity: "Merged N duplicate pairs; canonical pages updated."
 

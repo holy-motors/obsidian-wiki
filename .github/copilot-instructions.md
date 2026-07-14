@@ -14,7 +14,7 @@ This project is a **skill-based framework** for building and maintaining an Obsi
 - The wiki is a **compiled artifact** — knowledge distilled from raw sources into interconnected pages.
 - Every wiki page has YAML frontmatter: `title`, `category`, `tags`, `sources`, `created`, `updated`.
 - Pages are connected with Obsidian `[[wikilinks]]`.
-- A `.manifest.json` in the vault root tracks all ingested sources for delta-based updates.
+- A `manifest.json` in the vault root tracks all ingested sources for delta-based updates.
 - `index.md` and `log.md` must be updated after every operation.
 
 ## Skills Reference

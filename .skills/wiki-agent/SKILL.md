@@ -35,7 +35,7 @@ If no query is given, default to **recent sessions mode**: ingest the last 5 unp
 ## Before You Start
 
 1. **Resolve config** — follow the Config Resolution Protocol in `llm-wiki/SKILL.md` (walk up CWD for `.env` → `~/.obsidian-wiki/config` → prompt setup). This gives `OBSIDIAN_VAULT_PATH`.
-2. Read `$OBSIDIAN_VAULT_PATH/.manifest.json` → know what's already ingested.
+2. Read `$OBSIDIAN_VAULT_PATH/manifest.json` → know what's already ingested.
 3. Read `$OBSIDIAN_VAULT_PATH/hot.md` if it exists → warm context on recent wiki activity.
 
 ---
@@ -232,7 +232,7 @@ If a query was given but no relevant sessions were found, say so explicitly: "No
 
 ## Step 7: Update Tracking Files
 
-Update `.manifest.json` for each session file processed:
+Update `manifest.json` for each session file processed:
 ```json
 {
   "<path>": {

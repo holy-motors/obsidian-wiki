@@ -5,7 +5,7 @@ Pure stdlib, no dependencies. Optional accelerator for the ingest skills: the
 markdown instructions still work without it, but this makes the manifest steps
 deterministic and testable.
 
-Source keys in `.manifest.json` are stored in a single canonical form:
+Source keys in `manifest.json` are stored in a single canonical form:
 **absolute paths with `~` and environment variables expanded.** This prevents
 the same file being tracked under both `~/.claude/...` and `/Users/me/.claude/...`,
 which otherwise causes silent re-ingestion in append mode (see issues #86/#88).
@@ -33,7 +33,7 @@ def canonical(path: str) -> str:
 
 
 def manifest_path(vault: str) -> str:
-    return os.path.join(canonical(vault), ".manifest.json")
+    return os.path.join(canonical(vault), "manifest.json")
 
 
 def load_manifest(vault: str) -> dict:
@@ -148,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="command", required=True)
 
     n = sub.add_parser("normalize", help="rewrite source keys to canonical absolute paths")
-    n.add_argument("vault", help="path to the Obsidian vault (contains .manifest.json)")
+    n.add_argument("vault", help="path to the Obsidian vault (contains manifest.json)")
     n.add_argument("--dry-run", action="store_true", help="preview without writing")
     n.set_defaults(func=cmd_normalize)
 

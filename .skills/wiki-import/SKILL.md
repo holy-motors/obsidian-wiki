@@ -197,7 +197,7 @@ Unlike the graph.json path, **do not** generate a `## Related` stub section — 
 
 ## Step 5: Update Vault Metadata
 
-### `.manifest.json`
+### `manifest.json`
 
 Add a new entry keyed by the canonical path of the graph.json file:
 
@@ -216,7 +216,7 @@ Also increment:
 - `stats.total_sources_ingested` by 1
 - `stats.total_pages` by the count of pages actually created (not skipped/merged)
 
-If `.manifest.json` doesn't exist, create it with the standard structure:
+If `manifest.json` doesn't exist, create it with the standard structure:
 ```json
 {
   "stats": {
