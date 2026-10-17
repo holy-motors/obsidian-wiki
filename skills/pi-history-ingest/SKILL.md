@@ -197,6 +197,10 @@ For each impacted project, create/update `projects/<name>/<name>.md`.
 - Conversation distillation is mostly `^[inferred]` — you're synthesizing from dialogue
 - Use `^[ambiguous]` when the user changed their mind across sessions or when compaction summaries disagree with later conversation turns
 
+### Thread Extraction (atoms)
+
+Run the **Thread Extraction Protocol** in `llm-wiki/SKILL.md` over the distilled pages. Debugging sessions frequently contain real failure/move material — "the obvious fix didn't work because…, so we did…" — which becomes `failure-modes/` and `moves/` nodes with typed edges. Most conversational content has none, and the protocol **no-ops gracefully** — do not force atoms out of ordinary chat. Atoms only; never spin a thread narrative here.
+
 ## Step 5: Update Manifest, Log, and Index
 
 ### Update `manifest.json`

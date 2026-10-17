@@ -31,7 +31,10 @@ $OBSIDIAN_VAULT_PATH/
 ├── entities/               # Concrete things — people, tools, libraries, companies
 ├── skills/                 # How-to knowledge, techniques, procedures
 ├── references/             # Factual lookups — specs, APIs, configs
-├── synthesis/              # Cross-cutting analysis connecting multiple concepts
+├── failure-modes/          # Reusable failure modes (node_type: failure_mode) — paired with moves/
+├── moves/                  # Reusable moves — techniques filed by the failure they defeat (node_type: move)
+├── threads/                # Spined want→fail→move narratives — the primary read (category: thread)
+├── synthesis/              # Cross-cutting analysis — pairwise "A × B" insights (distinct from threads)
 ├── journal/                # Time-bound entries — daily logs, session notes
 └── projects/
     └── <project-name>.md   # One page per project synced via wiki-update
@@ -41,7 +44,7 @@ Every wiki page has required frontmatter: `title`, `category`, `tags`, `sources`
 
 ## Skill Routing
 
-Skills live in `.skills/<name>/SKILL.md`. Match the user's intent to the right skill:
+Skills live in `skills/<name>/SKILL.md`. Match the user's intent to the right skill:
 
 | User says something like… | Skill |
 |---|---|
@@ -70,6 +73,7 @@ Skills live in `.skills/<name>/SKILL.md`. Match the user's intent to the right s
 | "/wiki-research [topic]" / "research X" / "find everything about Y" | `wiki-research` |
 | "create a dashboard" / "vault dashboard" / "show all X as a table" / "dynamic view" | `wiki-dashboard` |
 | "synthesize my wiki" / "find connections" / "what concepts keep coming up together" / "/wiki-synthesize" | `wiki-synthesize` |
+| "/wiki-threadify <topic>" / "threadify X" / "convert my notes into a thread" / "retrofit into failure/move structure" | `wiki-threadify` |
 | "create a new skill" | `skill-creator` |
 | "/vault-skill-factory" / "make a skill from my wiki" / "turn these pages into a skill" / "package my notes on X as a skill" / "build a domain-expert skill from my vault" | `vault-skill-factory` |
 | "/wiki-claude [topic]" / "/wiki-codex [topic]" / "/wiki-hermes [topic]" / "/wiki-openclaw [topic]" / "/wiki-copilot [topic]" / "/wiki-pi [topic]" | `wiki-agent` |
@@ -128,6 +132,6 @@ See `wiki-query` and `wiki-export` skills for how the filter is applied.
 
 ## Architecture Reference
 
-For the full pattern (three-layer architecture, page templates, project org), read `.skills/llm-wiki/SKILL.md`.
+For the full pattern (three-layer architecture, page templates, project org), read `skills/llm-wiki/SKILL.md`.
 
 The vault format is structurally conformant with the [Open Knowledge Format (OKF) v0.1](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) — markdown files with YAML frontmatter, category subfolders, reserved `index.md`/`log.md`. `wiki-export` (OKF mode) and `wiki-import` are the bridge: they translate between our native frontmatter (`title`/`category`/`tags`/`sources`/`created`/`updated` + `summary`) and OKF (`type`/`title`/`description`/`resource`/`tags`/`timestamp`), making vaults exchangeable with any OKF tool. The OKF round-trip is lossless; the `graph.json` round-trip is not.

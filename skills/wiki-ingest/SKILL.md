@@ -225,7 +225,7 @@ From the source, identify:
 - **Key concepts** that deserve their own page or belong on an existing one
 - **Entities** (people, tools, projects, organizations) mentioned
 - **Claims** that can be attributed to the source
-- **Relationships** between concepts — note the *type* when the source text makes it clear. Use the allowed types from `llm-wiki/SKILL.md` (Typed Relationships section): `extends`, `implements`, `contradicts`, `derived_from`, `uses`, `replaces`, `related_to`. Record: source page, target page, inferred type.
+- **Relationships** between concepts — note the *type* when the source text makes it clear. Use the allowed types from `llm-wiki/SKILL.md` (Typed Relationships section): `extends`, `implements`, `contradicts`, `derived_from`, `uses`, `replaces`, `related_to`, plus the thread-model edges `defeats`, `induces`, `instance_of` (and their inverses — see Step 5b). Record: source page, target page, inferred type.
 - **Open questions** the source raises but doesn't answer
 
 **Track provenance per claim as you go.** For each claim you extract, mentally tag it as:
@@ -347,6 +347,12 @@ When **updating** an existing page, recompute `base_confidence` only if sources 
 - Ambiguous/contested claims get a trailing `^[ambiguous]`
 - Extracted claims need no marker
 - After writing the page, count rough fractions and write them to a `provenance:` frontmatter block (extracted/inferred/ambiguous summing to ~1.0). When updating an existing page, recompute and update the block.
+
+### Step 5b: Thread Extraction (atoms)
+
+After writing each page's body, run the **Thread Extraction Protocol** in `llm-wiki/SKILL.md` so new knowledge is born thread-shaped. For material that describes a technique-versus-failure (most academic papers), this deposits `failure-modes/` and `moves/` nodes, wires the `defeats` / `induces` / `instance_of` edges, and slots the page into an existing `threads/` thread if one covers that failure (keeping the thread current). Keep paper bodies intact — the atoms are an additive layer.
+
+This step is **atoms only** — never write the spined thread narrative from a single source; that is the cross-paper job of `wiki-synthesize`. The protocol **no-ops gracefully** when the source has no failure/move (definitional notes, conversation logs, project pages) — that is expected, not a miss.
 
 ### Step 6: Update Cross-References
 

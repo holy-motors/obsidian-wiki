@@ -49,8 +49,13 @@ Organize pages into these default categories (customizable in `.env`):
 | `entities/` | People, orgs, tools, projects | `entities/andrej-karpathy.md` |
 | `skills/` | How-to knowledge, procedures | `skills/fine-tuning-llms.md` |
 | `references/` | Summaries of specific sources; academic papers use the Paper Deep-Dive Template (below) | `references/attention-is-all-you-need.md` |
-| `synthesis/` | Cross-cutting analysis across sources | `synthesis/scaling-laws-debate.md` |
+| `failure-modes/` | Reusable *failure modes* — "this obvious thing breaks, because…". One half of the thread model. `node_type: failure_mode` | `failure-modes/ood-action-overestimation.md` |
+| `moves/` | Reusable *moves* — a technique filed by the failure it defeats, carrying the new failure it induces. The paired counterpart to `failure-modes/`. `node_type: move` | `moves/conservatism-penalty.md` |
+| `threads/` | **Threads** — the spined `want → obvious move → it fails → why → move → its new failure → …` narrative for a subfield. The primary *read*; chains failure-mode and move nodes. `category: thread` | `threads/offline-rl.md` |
+| `synthesis/` | Cross-cutting analysis across sources — pairwise "A × B" insights (distinct from threads) | `synthesis/scaling-laws-debate.md` |
 | `journal/` | Timestamped observations, session logs | `journal/2024-03-15.md` |
+
+> **The thread model.** `failure-modes/` and `moves/` are a matched pair — problem and countermove. A subfield is a *thread*: a chain of `want → obvious move → it fails → why → move → its new failure → …`, ordered by tension, not dependency. Papers keep their full notes in `references/`; the failure/move nodes and typed edges are an **additive layer** that lets the graph *compound* (the same failure mode recurs across unrelated subfields) instead of merely growing. See the **Thread Extraction Protocol**, the **Failure-Mode / Move / Thread templates**, and the `defeats`/`induces`/`instance_of` edge types below.
 
 ### Projects
 
@@ -266,6 +271,112 @@ Typed `[[wikilinks]]` to neighbouring work.
 
 A Mermaid diagram reconstructed from the paper's prose is a synthesis, not a transcription — treat it as `^[inferred]` when the interpretation is non-trivial.
 
+## Thread Model Templates
+
+Three page types implement the thread model. All three reuse the universal-core frontmatter (`title, tags, summary, provenance, base_confidence, lifecycle, lifecycle_changed, tier, relationships`) and add a `node_type` field. Defaults: `lifecycle: draft`, `tier: supporting`. Mark synthesized or causal claims `^[inferred]`.
+
+### Failure-Mode Template (`failure-modes/`, `node_type: failure_mode`)
+
+The primitive. What breaks and *why* — reusable across subfields.
+
+```markdown
+---
+title: OOD Action Overestimation
+node_type: failure_mode
+category: failure-modes
+tags: [offline-rl, reinforcement-learning, failure-mode]
+summary: "Bellman backups select for overestimated Q-values at out-of-distribution actions, and offline there is no corrective feedback to fix them."
+relationships:
+  - target: "[[moves/conservatism-penalty]]"
+    type: defeated_by
+provenance: {extracted: 0.7, inferred: 0.3, ambiguous: 0.0}
+base_confidence: 0.6
+lifecycle: draft
+lifecycle_changed: 2026-08-05
+tier: supporting
+---
+
+# OOD Action Overestimation
+
+**Compression sentence.** You cannot trust a learned function where you have no data, and Bellman backups actively hunt for exactly those places.
+
+## Mechanism
+
+Why the obvious thing breaks. The `max_a' Q(s',a')` target ranges over unseen
+actions; the max *selects* the overestimates; bootstrapping compounds them; and
+offline the corrective channel (try it, get punished, fix it) is gone. ^[inferred]
+
+## Appears in
+
+The compounding surface — the same mechanism in other costumes:
+- [[failure-modes/averaging-over-modes]] — a sibling failure in generative models
+- (list subfields/threads where this recurs)
+
+## Defeated by
+
+- [[moves/conservatism-penalty]] — pessimism on OOD actions
+- [[moves/expectile-regression]] — never take the off-support max
+```
+
+### Move Template (`moves/`, `node_type: move`)
+
+A technique **filed by the failure it defeats**, not by topic or paper. A move note is *unfinished until it carries its new failure* (`induces`) — that is what keeps the thread going.
+
+```markdown
+---
+title: Conservatism Penalty
+node_type: move
+category: moves
+tags: [offline-rl, reinforcement-learning, move]
+summary: "Push Q down on out-of-distribution actions and up on dataset actions, so the value function stops imagining high returns off-support."
+relationships:
+  - target: "[[failure-modes/ood-action-overestimation]]"
+    type: defeats
+  - target: "[[failure-modes/conservatism-tuning]]"
+    type: induces
+provenance: {extracted: 0.7, inferred: 0.3, ambiguous: 0.0}
+base_confidence: 0.6
+lifecycle: draft
+lifecycle_changed: 2026-08-05
+tier: supporting
+---
+
+# Conservatism Penalty
+
+What it does, in one or two sentences.
+
+## Defeats
+
+- [[failure-modes/ood-action-overestimation]] — how this move neutralises it.
+
+## Induces
+
+The new failure this move creates — the chain-continuer:
+- [[failure-modes/conservatism-tuning]] — the conservatism knob can't be tuned
+  offline, because tuning needs offline policy evaluation. ^[inferred]
+
+## Seen in
+
+- [[references/cql]] — CQL
+- [[references/mopo]] — model-based version
+```
+
+### Thread Template (`threads/`, `category: thread`)
+
+A thread is the spined narrative that chains the atoms — the **primary read** for a subfield. It lives in `threads/<topic>.md`. Assemble it across papers (at synthesis/retrofit time), never from a single paper. It links to `failure-modes/`, `moves/`, and `references/`; the definitional `concepts/` page for the topic stays separate and the thread links to it.
+
+**The spine** (in order):
+1. **The want** — what people wanted and why the naive path is blocked.
+2. **The obvious move** — the thing anyone would try first.
+3. **It fails** — the annoying fact that starts everything.
+4. **Why** — the mechanism, ending in the **compression sentence** (the one line the whole subfield is organised around; if you can't write it, you don't have the thread yet).
+5. **The moves** — each `[[moves/…]]`, each indexed by the failure it defeats, each carrying its own new failure.
+6. **The reckoning** — did the progress hold, or was it benchmark-shaped?
+7. **The open end** — the live unsolved problem, ideally bridging to something the reader already cares about (the re-entry point).
+
+> [!warning] Verify the spine
+> Causal claims — "*X was a response to Y*" — are the fragile part; an LLM invents influence that never happened. Mark every such claim `^[inferred]` and tell the user to check it against the papers' **introductions** (an intro is the lineage: "people wanted X, prior work did Y, Y fails because Z, we do W").
+
 ## Provenance Markers
 
 Every claim on a wiki page has one of three provenance states. Mark them inline so the reader (and future ingest passes) can tell signal from synthesis.
@@ -330,6 +441,12 @@ Each entry has two required fields:
 | `derived_from` | This page is based on or adapted from the target | Fine-tuning is derived from Transfer Learning |
 | `uses` | This page depends on or relies on the target | RAG uses Vector Databases |
 | `replaces` | This page supersedes or deprecates the target | GPT-4 replaces GPT-3 |
+| `defeats` | This **move** neutralises the target **failure mode** | Conservatism Penalty defeats OOD Action Overestimation |
+| `defeated_by` | Inverse of `defeats`: this **failure mode** is neutralised by the target **move** | OOD Action Overestimation is defeated_by Conservatism Penalty |
+| `induces` | This **move** creates the target **failure mode** as a side-effect — the thread's chain-continuer | Conservatism Penalty induces Conservatism-Tuning |
+| `induced_by` | Inverse of `induces`: this **failure mode** is a side-effect of the target **move** | Conservatism-Tuning is induced_by Conservatism Penalty |
+| `instance_of` | This **paper** exhibits the target **failure mode** | CQL is an instance_of OOD Action Overestimation |
+| `instantiated_by` | Inverse of `instance_of`: this **failure mode** is exhibited by the target **paper** | OOD Action Overestimation is instantiated_by CQL |
 | `related_to` | Catch-all: related but no stronger directional type applies | Concept A is related to Concept B |
 
 ### Rules
@@ -340,6 +457,38 @@ Each entry has two required fields:
 - **Don't fabricate** — only add a typed entry when the source material makes the relationship direction and type clear. When in doubt, use `related_to` or omit.
 
 Skills that read `relationships:`: `wiki-export` (emits typed edges), `cross-linker` (writes typed entries when inferring links), `wiki-query` (surfaces type in answers and walks the typed-edge graph for multi-hop "how is X connected to Y" path queries — bounded BFS over the `relationships:` adjacency, frontmatter-only).
+
+## Thread Extraction Protocol
+
+**The single shared routine for depositing thread atoms.** Every page-creating skill (`wiki-ingest`, `wiki-research`, `wiki-update`, the `*-history-ingest` skills) and the `wiki-threadify` retrofit skill run this after writing a page's main body, so new knowledge is born thread-shaped. Cite this section — do not re-document it.
+
+**Goal:** turn source material into well-wired *atoms* (failure-mode + move nodes and typed edges). The spined thread *narrative* is a separate, cross-paper step (`wiki-synthesize` / `wiki-threadify`) — this protocol only deposits atoms and attaches to a thread if one already exists.
+
+### Classification — is there anything to extract?
+
+Read the material through the failure lens and sort candidate ideas:
+
+| Signal | Node type | Home |
+|---|---|---|
+| "This obvious thing **breaks**, because…" — a named difficulty, error, pathology | **failure mode** | `failure-modes/` |
+| "A **technique** you *apply* to beat that difficulty" — an action/mechanism | **move** | `moves/` |
+| "What a thing **is**" — a definition, an object, a topic | concept | `concepts/` (unchanged) |
+
+Some existing `concepts/` are failure modes or moves in disguise (e.g. a "distribution shift" concept is really a failure mode). Note them, but **do not silently move existing pages** — surface the reclassification for the user (retrofit) or just link to the existing page (ingest). **No-op gracefully:** definitional material, conversation logs, or project notes with no failure/move produce zero atoms — that is expected, not a miss.
+
+### Steps
+
+1. **Find the want** — what did people want, and why is the naive path blocked? (One sentence; seeds the thread if one gets built later.)
+2. **Failure modes** — for each: `grep failure-modes/` (match on `title`/`aliases`/`summary`) to dedup. If it exists, link it; else create it from the **Failure-Mode Template**, including the compression sentence and mechanism.
+3. **Moves** — for each: `grep moves/` to dedup. If it exists, link; else create from the **Move Template**. Wire `defeats` → the failure it beats, and `induces` → the new failure it creates (creating that new failure-mode node if needed). A move with no `induces` is incomplete — record the new failure even if the source only hints at it, marked `^[inferred]`.
+4. **Wire the paper** — add an `instance_of` edge from the source's `references/` page to each failure mode it exhibits. **Keep the paper body intact** (non-destructive); add a `threads:` frontmatter pointer if the paper is attached to a thread.
+5. **Attach to a thread** — `grep threads/` for a thread already covering this failure. If found, slot the paper/move into its narrative (add the beat, update the reckoning) and set the paper's `threads:` pointer. If not, leave the atoms for a later `wiki-synthesize`/`wiki-threadify` pass — do **not** spin a whole thread from one paper.
+
+### Rules
+
+- **Never fabricate an edge.** Only write `defeats`/`induces`/`instance_of` when the source makes the direction and type clear. Causal links between papers ("X was a response to Y") are the classic hallucination — mark them `^[inferred]` and, in threads, flag them for verification against intros.
+- **Dedup before create** — always grep the target folder first; extend an existing node rather than making a near-duplicate.
+- **Atoms only.** This protocol never writes the spined narrative. That is the cross-paper altitude.
 
 ## Confidence and Lifecycle
 
@@ -404,6 +553,7 @@ source_quality_score = avg(quality score per distinct source_id)
 | `*-history-ingest` | 0.42 | `draft` |
 | `wiki-update` | 0.59 | `draft` |
 | `wiki-synthesize` | `min(input_pages.base_confidence)` | `draft` |
+| `wiki-threadify` | `min(source_pages.base_confidence)` — atoms inherit from the notes they were extracted from | `draft` |
 
 ### Lifecycle state machine
 

@@ -233,6 +233,9 @@ Build the HTML file by:
 | `derived_from` | `#F28E2B` (orange) |
 | `uses` | `#76B7B2` (teal) |
 | `replaces` | `#B07AA1` (purple) |
+| `defeats` / `defeated_by` | `#EDC948` (yellow) |
+| `induces` / `induced_by` | `#FF9DA7` (pink) |
+| `instance_of` / `instantiated_by` | `#9C755F` (brown) |
 | `related_to` | `#BAB0AC` (grey — same as untyped) |
 
 Untyped `wikilink` edges keep the existing `#666` grey color and no label.

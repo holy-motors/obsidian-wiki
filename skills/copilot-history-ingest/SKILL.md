@@ -287,6 +287,10 @@ Leave `lifecycle` unchanged on update.
 - Use `^[ambiguous]` when the user changed direction mid-session or when the session ended unresolved.
 - Write a `provenance:` frontmatter block on every new/updated page summarizing the rough mix.
 
+### Thread Extraction (atoms)
+
+Run the **Thread Extraction Protocol** in `llm-wiki/SKILL.md` over the distilled pages. Debugging sessions frequently contain real failure/move material — "the obvious fix didn't work because…, so we did…" — which becomes `failure-modes/` and `moves/` nodes with typed edges. Most conversational content has none, and the protocol **no-ops gracefully** — do not force atoms out of ordinary chat. Atoms only; never spin a thread narrative here.
+
 ## Step 6: Update Manifest, Journal, and Special Files
 
 ### Update `manifest.json`

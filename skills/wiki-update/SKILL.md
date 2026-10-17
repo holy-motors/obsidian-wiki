@@ -152,6 +152,10 @@ After creating/updating pages:
 - Add `[[wikilinks]]` from existing pages back to the new ones where relevant
 - Link the project overview to all project-specific pages and relevant global pages
 
+## Step 5b: Thread Extraction (atoms)
+
+Run the **Thread Extraction Protocol** in `llm-wiki/SKILL.md` over what you distilled. Project work often carries genuine failure/move material — "we tried X, it broke because Y, so we do Z" — which becomes `failure-modes/` and `moves/` nodes with `defeats` / `induces` edges. Atoms only; no-ops when the project notes are purely descriptive.
+
 ## Step 6: Update Tracking
 
 ### Update `manifest.json`

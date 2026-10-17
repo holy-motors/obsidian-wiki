@@ -163,6 +163,10 @@ For each impacted project, create/update `projects/<name>/<name>.md` (project na
   - `^[ambiguous]` when sessions conflict
 - Add/update `provenance:` frontmatter mix for each changed page
 
+### Thread Extraction (atoms)
+
+Run the **Thread Extraction Protocol** in `llm-wiki/SKILL.md` over the distilled pages. Debugging sessions frequently contain real failure/move material — "the obvious fix didn't work because…, so we did…" — which becomes `failure-modes/` and `moves/` nodes with typed edges. Most conversational content has none, and the protocol **no-ops gracefully** — do not force atoms out of ordinary chat. Atoms only; never spin a thread narrative here.
+
 ## Step 6: Update Manifest, Log, and Index
 
 ### Update `manifest.json`

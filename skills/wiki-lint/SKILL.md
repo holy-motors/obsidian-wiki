@@ -246,7 +246,7 @@ Append to the `LINT` log entry:
 
 Validate `relationships:` frontmatter blocks. Skip pages that have no `relationships:` block — the field is optional.
 
-**Allowed types:** `extends`, `implements`, `contradicts`, `derived_from`, `uses`, `replaces`, `related_to`
+**Allowed types:** `extends`, `implements`, `contradicts`, `derived_from`, `uses`, `replaces`, `related_to`, and the thread-model edges `defeats`, `defeated_by`, `induces`, `induced_by`, `instance_of`, `instantiated_by`
 
 **How to check:**
 - Grep frontmatter for `^relationships:` across all vault pages
@@ -274,6 +274,41 @@ Append to the `LINT` log entry:
 ```
 ... relationship_issues=N
 ```
+
+### 14. Thread Model Integrity
+
+Validate the failure-mode / move / thread nodes. Skip vaults with no `failure-modes/` or `moves/` folder — the thread model is optional. Scope by `node_type` frontmatter (`failure_mode`, `move`) and folder.
+
+**How to check** (grep frontmatter + `relationships:`, not full bodies):
+1. **Dead-end move** — a `moves/` node with no `induces` edge. A move is unfinished until it names the new failure it creates; this breaks the thread chain. (Warning-level.)
+2. **Orphan move** — a `moves/` node with no `defeats` edge. A move filed against no failure has lost the point of the folder. (Warning-level.)
+3. **Unanswered failure** — a `failure-modes/` node with no incoming `defeats` edge (no move targets it). Often legitimate (a genuinely open problem) — report as **info**, not an error.
+4. **Missing `node_type`** — a page under `failure-modes/` or `moves/` lacking the `node_type` field. (Fixable.)
+5. **Threadless compression** — a `threads/` page (`category: thread`) with no single-sentence compression line. (Warning-level.)
+6. **Dangling thread pointer** — a `threads:` frontmatter pointer, or a `defeats`/`induces`/`instance_of` target, that resolves to no page (covered mechanically by Check 13's broken-target rule; cross-reference it here).
+
+**How to fix:**
+- Dead-end move: infer the induced failure from the move's context and add the edge (mark the new failure `^[inferred]`), or run `/wiki-threadify <topic>` to rebuild the chain.
+- Missing `node_type`: set it from the folder (`failure-modes/` → `failure_mode`, `moves/` → `move`).
+- Threadless compression: add the compression sentence, or flag for the author.
+
+**Output additions:**
+
+```markdown
+### Thread Model Issues (N found)
+- `moves/conservatism-penalty.md` — dead-end move: no `induces` edge (thread chain stops here)
+- `moves/some-trick.md` — orphan move: no `defeats` edge (filed against no failure)
+- `failure-modes/ood-action-overestimation.md` — unanswered failure: no move defeats it (info — may be an open problem)
+- `moves/foo.md` — missing `node_type: move`
+- `threads/offline-rl.md` — thread has no compression sentence
+```
+
+Append to the `LINT` log entry:
+```
+... thread_issues=N
+```
+
+Under `--consolidate`, only the mechanical fixes are auto-applied (set missing `node_type` from folder); dead-end/orphan moves and missing compression sentences are reported for the author or a `wiki-threadify` pass, never fabricated.
 
 ### 11. Synthesis Gaps
 
@@ -355,13 +390,19 @@ Concept pairs that co-occur frequently but have no synthesis page:
 |---|---|---|
 | [[Caching]] × [[Consistency]] | 5 pages | Run `/wiki-synthesize` |
 | [[Testing]] × [[Observability]] | 3 pages | Run `/wiki-synthesize` |
+
+### Thread Model Issues (N found)
+Dead-end/orphan moves, unanswered failures, missing `node_type`, threadless compression (see Check 14):
+
+- `moves/conservatism-penalty.md` — dead-end move: no `induces` edge
+- `failure-modes/ood-action-overestimation.md` — unanswered failure (info)
 ```
 
 ## After Linting
 
 Append to `log.md`:
 ```
-- [TIMESTAMP] LINT issues_found=N orphans=X broken_links=Y stale=Z contradictions=W prov_issues=P missing_summary=S fragmented_clusters=F visibility_issues=V promotion_candidates=C synthesis_gaps=G relationship_issues=R
+- [TIMESTAMP] LINT issues_found=N orphans=X broken_links=Y stale=Z contradictions=W prov_issues=P missing_summary=S fragmented_clusters=F visibility_issues=V promotion_candidates=C synthesis_gaps=G relationship_issues=R thread_issues=T
 ```
 
 Offer to fix issues automatically or let the user decide which to address.

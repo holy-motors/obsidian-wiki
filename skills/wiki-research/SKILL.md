@@ -171,6 +171,10 @@ After filing all pages:
 
 Check `index.md` for existing pages on the same topics — merge into existing pages rather than creating duplicates.
 
+## Thread Extraction (atoms)
+
+After filing, run the **Thread Extraction Protocol** in `llm-wiki/SKILL.md` over the researched material so it lands thread-shaped: deposit `failure-modes/` and `moves/` nodes, wire the `defeats` / `induces` / `instance_of` edges, and slot papers into an existing `threads/` thread if one covers the failure. Atoms only — the spined narrative is `wiki-synthesize`'s job. No-ops gracefully when the topic has no failure/move to extract.
+
 ## Update Tracking Files
 
 **`manifest.json`** — Add a `research` entry:

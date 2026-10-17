@@ -64,6 +64,21 @@ For each remaining candidate pair (or cluster of 3+), assign a synthesis value s
 
 Pick the top 5 candidates. If the user asked for a specific topic ("synthesize everything about observability"), filter candidates to that domain first.
 
+## Step 3b: Thread Assembly (failure→move narratives)
+
+Threads are a special, high-value synthesis: the spined `want → obvious move → it fails → why → move → its new failure → …` narrative that chains the **thread atoms** (`failure-modes/` and `moves/` nodes) deposited at ingest time by the Thread Extraction Protocol. Ingest deliberately never writes the narrative from a single paper — this is where it gets assembled across papers.
+
+**Detect ripe threads.** Scan `failure-modes/` for a node with **≥2 incoming `defeats` edges** (i.e. ≥2 moves answer it) that is **not yet covered by a thread page** in `threads/` (grep `threads/` bodies + `threads:` pointers). Each such failure mode is a thread waiting to be told. Rank these alongside the co-occurrence candidates from Step 3 — a ripe thread usually outranks a plain pair.
+
+**Assemble** using the **Thread Template** in `llm-wiki/SKILL.md` (not the `A × B` template below): reconstruct the spine by walking the edges — `failure --defeated_by--> move --induces--> next failure --defeated_by--> …` — and reading the linked `moves/`, `failure-modes/`, and `references/` bodies. Requirements:
+
+- Carry the **compression sentence** verbatim near the top; if you can't state it, the atoms aren't a coherent thread yet — skip.
+- Open on the want, end on the open unsolved problem.
+- Include the **`> [!warning] Verify the spine`** callout listing the causal claims to check against paper introductions. Threads skew `^[inferred]`.
+- Name the file `threads/<topic>.md` (`category: thread`); set each contributing paper's `threads:` pointer.
+
+For a user-driven, single-topic retrofit of *existing flattened notes* (rather than accumulated atoms), route to **`wiki-threadify`** instead — it does the extraction + assembly in one guided, dry-run-gated pass.
+
 ## Step 4: Draft Synthesis Pages
 
 For each top candidate, create a page in `synthesis/` using this template:
@@ -151,7 +166,7 @@ Skipped (consider next time):
 
 **`log.md`** — Append:
 ```
-- [TIMESTAMP] WIKI_SYNTHESIZE pages_scanned=N synthesis_created=M candidates_skipped=K
+- [TIMESTAMP] WIKI_SYNTHESIZE pages_scanned=N synthesis_created=M threads_created=T candidates_skipped=K
 ```
 
 **`hot.md`** — Read `$OBSIDIAN_VAULT_PATH/hot.md` (create from the template in `wiki-ingest` if missing). Update **Recent Activity** with what was synthesized — e.g. "Synthesized 5 cross-cutting pages: Caching × Consistency, Testing × Observability, …". Update **Active Threads** with any open questions the synthesis surfaced. Update `updated` timestamp.
